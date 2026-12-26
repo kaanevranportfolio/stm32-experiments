@@ -128,3 +128,9 @@
 **Checked:** All six envs build; the binaries are identical to the ones before the move, so the sizes in the T-005 table still hold.
 
 **What is next:** Nothing open; pushed to origin.
+
+## 2026-12-26 — T-007: README as an index, one page per experiment
+
+**What changed:** The README is a short front page with an index in time order. Each experiment has its own page under `docs/`, including the two of 2026-09-11 (blink, Live Watch). New figure of the clock errors: `docs/figures/clock-offsets.svg`.
+
+**Checked:** All relative links exist; no code changed and the binaries are identical.
