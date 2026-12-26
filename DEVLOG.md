@@ -6,13 +6,13 @@
 
 **What failed:** Initial flash reported SUCCESS and the chip reset normally, but the LED never blinked — it stayed in its initial off state.
 
-**What fixed it:** Traced the hang to the CMSIS startup file (`startup_stm32f103xb.s`), which weak-aliases `SysTick_Handler` to `Default_Handler` (an infinite loop). The project had no `stm32f1xx_it.c`, so nothing overrode `SysTick_Handler`. As soon as `HAL_Init()` enabled the SysTick interrupt, the first tick trapped the CPU in that infinite loop before the main blink loop could ever run. Fixed by adding a `SysTick_Handler` in `src/main.c` that calls `HAL_IncTick()`. Rebuilt with `pio run` → SUCCESS. The rest of the code (HAL_Init/SystemClock_Config ordering, GPIOC clock enable, active-low PC13 logic, HSE+PLL clock config) was already correct.
+**What fixed it:** Traced the hang to the CMSIS startup file (`startup_stm32f103xb.s`), which weak-aliases `SysTick_Handler` to `Default_Handler` (an infinite loop). The project had no `stm32f1xx_it.c`, so nothing overrode `SysTick_Handler`. As soon as `HAL_Init()` enabled the SysTick interrupt, the first tick trapped the CPU in that infinite loop before the main blink loop could ever run. Fixed by adding a `SysTick_Handler` in `src/blink/main.c` that calls `HAL_IncTick()`. Rebuilt with `pio run` → SUCCESS. The rest of the code (HAL_Init/SystemClock_Config ordering, GPIOC clock enable, active-low PC13 logic, HSE+PLL clock config) was already correct.
 
 **What is next:** Reflash and visually confirm the LED blinks at the expected ~500ms on/off cycle; then move on to the next experiment (TBD).
 
 ## 2026-09-11 — Live Watch (Cortex-Debug) working
 
-**What was built:** Real-time variable watching for `blink_counter` (a `volatile uint32_t` global incremented on every LED toggle in `src/main.c`), using Cortex-Debug's Live Watch — polls SRAM while the CPU runs, no breakpoint needed. Added a standalone `"type": "cortex-debug"` config in `.vscode/launch.json` (name "Cortex Debug (Live Watch)") so it survives PlatformIO's automatic `launch.json` regeneration.
+**What was built:** Real-time variable watching for `blink_counter` (a `volatile uint32_t` global incremented on every LED toggle in `src/blink/main.c`), using Cortex-Debug's Live Watch — polls SRAM while the CPU runs, no breakpoint needed. Added a standalone `"type": "cortex-debug"` config in `.vscode/launch.json` (name "Cortex Debug (Live Watch)") so it survives PlatformIO's automatic `launch.json` regeneration.
 
 **What failed, in order:**
 1. `liveWatch` key added to the `platformio-debug` configs kept getting silently stripped on regeneration, and turned out to do nothing anyway — PlatformIO's own debug adapter doesn't implement Live Watch at all (that's a `marus25.cortex-debug`-extension-only feature, which wasn't installed).
@@ -26,7 +26,7 @@
 - `armToolchainPath`/`gdbPath` repointed to the unversioned `toolchain-gccarmnoneeabi` package (GDB 13.2) instead of the versioned one used for building (GDB 8.0).
 - Added `build_type = debug` to `platformio.ini` so the ELF carries full DWARF info.
 - Used the **Cortex Live Watch** panel, not plain Watch, to add `blink_counter`.
-- Full step-by-step writeup: [LIVE_WATCH.md](LIVE_WATCH.md).
+- Full step-by-step writeup: [docs/live-watch.md](docs/live-watch.md).
 
 **What is next:** Add more live-watched variables as needed for future experiments (e.g. timer/ADC values); consider whether `build_type = debug` should be swapped back for release-size measurements before any final flash.
 

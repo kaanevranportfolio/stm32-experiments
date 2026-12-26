@@ -1,6 +1,6 @@
 # Live Watch (Cortex-Debug) setup — problem & solution log
 
-Goal: watch `blink_counter` (a `volatile uint32_t` global in `src/main.c`) update in real time while the STM32 is running, without hitting a breakpoint — equivalent to STM32CubeIDE's "Live Expressions".
+Goal: watch `blink_counter` (a `volatile uint32_t` global in `src/blink/main.c`) update in real time while the STM32 is running, without hitting a breakpoint — equivalent to STM32CubeIDE's "Live Expressions".
 
 This took several iterations because the failure surfaced in layers — each fix revealed the next blocker. Documented here so it isn't re-debugged from scratch next time.
 
@@ -62,4 +62,4 @@ This took several iterations because the failure surfaced in layers — each fix
 
 `platformio.ini` — added `build_type = debug` so builds retain full DWARF debug info.
 
-`src/main.c` — `volatile uint32_t blink_counter;` global, incremented once per LED toggle.
+`src/blink/main.c` — `volatile uint32_t blink_counter;` global, incremented once per LED toggle.

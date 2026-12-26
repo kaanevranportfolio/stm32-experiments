@@ -12,14 +12,14 @@
             "type": "cortex-debug",
             "request": "launch",
             "name": "Cortex Debug (Live Watch)",
-            "cwd": "C:/Projects/stm32-experiments",
-            "executable": "C:/Projects/stm32-experiments/.pio/build/bluepill_f103c8/firmware.elf",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/.pio/build/bluepill_f103c8/firmware.elf",
             "servertype": "openocd",
-            "serverpath": "C:/Users/Lenovo/.platformio/packages/tool-openocd/bin/openocd.exe",
-            "armToolchainPath": "C:/Users/Lenovo/.platformio/packages/toolchain-gccarmnoneeabi/bin",
-            "gdbPath": "C:/Users/Lenovo/.platformio/packages/toolchain-gccarmnoneeabi/bin/arm-none-eabi-gdb.exe",
+            "serverpath": "${userHome}/.platformio/packages/tool-openocd/bin/openocd.exe",
+            "armToolchainPath": "${userHome}/.platformio/packages/toolchain-gccarmnoneeabi/bin",
+            "gdbPath": "${userHome}/.platformio/packages/toolchain-gccarmnoneeabi/bin/arm-none-eabi-gdb.exe",
             "searchDir": [
-                "C:/Users/Lenovo/.platformio/packages/tool-openocd/openocd/scripts"
+                "${userHome}/.platformio/packages/tool-openocd/openocd/scripts"
             ],
             "configFiles": [
                 "interface/stlink.cfg",
@@ -29,7 +29,7 @@
                 "set CPUTAPID 0"
             ],
             "device": "STM32F103C8",
-            "svdPath": "C:/Users/Lenovo/.platformio/platforms/ststm32/misc/svd/STM32F103xx.svd",
+            "svdPath": "${userHome}/.platformio/platforms/ststm32/misc/svd/STM32F103xx.svd",
             "runToEntryPoint": "main",
             "liveWatch": {
                 "enabled": true,

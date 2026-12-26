@@ -1,7 +1,24 @@
-.pio
+# build output
+.pio/
 
+# vendor documents: not redistributed
 docs/ref/*.pdf
+docs/ref/*.PDF
 docs/ref/text/
 docs/ref/cuts/
+
 # rendered from the SVG next to it (scripts/fir_figure.py)
 docs/figures/*.png
+
+# Python
+.venv/
+__pycache__/
+
+# editor and assistant, local only
+.vscode/ipch/
+.vscode/.browse.c_cpp.db*
+.claude/settings.local.json
+CLAUDE.local.md
+
+# logic analyzer captures
+*.sr
