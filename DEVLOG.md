@@ -99,3 +99,22 @@
 **What failed:** "Not available" in Live Watch: env names (`fft_pa1`, `pwm_in_pa1`) had been entered as expressions. Only variables of the build that is running can be watched. The first build stopped with "can't create ... .o": `.pio/build` was cleared while it ran, just after `platformio.ini` had changed. Probably the PlatformIO extension in VS Code did it (not proven). The second run passed. An open Live Watch session also locks its `firmware.elf`, and `pio run` then prints that it cannot remove the folder.
 
 **What is next:** Nothing open in this ticket.
+
+## 2026-12-26 — T-005: FIR low-pass on the PWM, float and q15, on the F411 (builds, not flashed yet)
+
+**What was built:** New env `fir_pa1` (`src/fir_pa1/`) for the STM32F411CE Black Pill: 1224 samples at 100 kS/s, one 199-tap low-pass from CMSIS-DSP run twice (`arm_fir_f32` on the FPU, `arm_fir_q15` with SMLALD), then the harmonics before and after. `scripts/fir_design.py` calculates the coefficients and writes `fir_coeffs.h`. New debug configuration "Cortex Debug F411 fir_pa1 (Live Watch)"; `firmware_id` = 411005 shows that this build is running.
+
+| Env | Build type | Flash | RAM |
+|---|---|---|---|
+| `fir_pa1` | debug | 22692 of 524288 bytes (4.3 %) | 52120 of 131072 bytes (39.8 %) |
+| `fft_pa1` | debug | 19024 of 524288 bytes (3.6 %) | 16520 of 131072 bytes (12.6 %) |
+| `pwm_in_pa1` | debug | 3212 of 524288 bytes (0.6 %) | 104 of 131072 bytes (0.1 %) |
+| `adc_pa1` | debug | 2404 of 524288 bytes (0.5 %) | 2068 of 131072 bytes (1.6 %) |
+| `pwm_pb6` | release | 464 of 65536 bytes (0.7 %) | 32 of 20480 bytes (0.2 %) |
+| `bluepill_f103c8` (blink) | debug | 2912 of 65536 bytes (4.4 %) | 48 of 20480 bytes (0.2 %) |
+
+**Calculated:** gain 1 at 1 kHz, at least 62 dB from 3 to 50 kHz, delay 99 samples = 990 us. The 3rd harmonic falls from 870 to about 0.16 counts, the fundamental stays at 2607. The q15 coefficients are stored times 8 and the ADC samples are not shifted, so the output cannot saturate (3.2 dB headroom in the worst case).
+
+**What failed:** The first build stopped because the generated header did not include `<stdint.h>`. `arm_fir_q15` contains SMLALD only if `ARM_MATH_LOOPUNROLL` is defined; without it the source is a plain C loop.
+
+**What is next:** The user flashes; then the readings and the figure.

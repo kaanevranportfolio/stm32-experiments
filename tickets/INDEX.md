@@ -4,3 +4,4 @@
 | T-002 | Sample the PWM on PA1 (STM32F411) | A | DONE | T-001 |
 | T-003 | Measure the PWM with timer input capture (STM32F411) | A | DONE | T-002 |
 | T-004 | Spectrum of the PWM with CMSIS-DSP FFT (STM32F411) | A | DONE | T-002, T-003 |
+| T-005 | FIR low-pass: 1 kHz sine out of the square wave, float and q15 (STM32F411) | A | PAUSED | T-004 |
