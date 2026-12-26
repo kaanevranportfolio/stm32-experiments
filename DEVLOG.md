@@ -80,7 +80,7 @@
 
 **Open:** the capture offset of 1 count comes from RM0383 Figure 115 and is not verified on the chip (1 count = 10 ppm at 1 kHz).
 
-## 2026-12-26 — T-004: spectrum of the PWM with the CMSIS-DSP FFT on the F411 (builds, not run yet)
+## 2026-12-26 — T-004: spectrum of the PWM with the CMSIS-DSP FFT on the F411 (running, readings match)
 
 **What was built:** New env `fft_pa1` (`src/fft_pa1/`) for the STM32F411CE Black Pill: 1024 samples at 100 kS/s with the TIM2, ADC and DMA chain of T-002, mean off, Hann window, `arm_rfft_fast_f32` on the hardware FPU, then the fundamental (interpolated between bins) and harmonics 2 to 9 in ADC counts. CMSIS-DSP V1.10.0 is compiled from the STM32CubeF4 package; nothing was downloaded. `scripts/fpu_hard.py` gives the FPU flags to compiler and linker. New debug configuration "Cortex Debug F411 fft_pa1 (Live Watch)"; `firmware_id` = 411004 shows that this build is running.
 
@@ -94,6 +94,8 @@
 
 **Calculated:** fundamental 2607 counts, odd harmonics about 1/n of it, even harmonics near 0. One block will mostly read 1000.00 Hz although the PWM is 1000.145 Hz on this clock: the period is almost exactly 100 samples, so most blocks contain no edge that moves to the next sample.
 
-**What failed:** The first build stopped with "can't create ... .o": `.pio/build` was cleared while it ran, just after `platformio.ini` had changed. Probably the PlatformIO extension in VS Code did it (not proven). The second run passed. An open Live Watch session also locks its `firmware.elf`, and `pio run` then prints that it cannot remove the folder.
+**Read from the running F411 (556 readings in 20 s, read only, through the open Live Watch session):** fundamental 2607.4 counts, harmonics 3, 5, 7, 9 = 870.3, 523.5, 375.4, 293.6, even harmonics below 1 (at most 9.0); all as calculated. Frequency 1000.00 Hz in most blocks, mean 1000.131 Hz. FFT 86 626 CPU cycles = 866 us (debug build). No clock, ADC or DMA error. ST-Link attached; F103 on the USB hub, F411 from the 3.3 V of the ST-Link (as in the ticket, not checked again); 3V3 rails not measured.
 
-**What is next:** Flash, read the values in Live Watch, fill in the table in the ticket.
+**What failed:** "Not available" in Live Watch: env names (`fft_pa1`, `pwm_in_pa1`) had been entered as expressions. Only variables of the build that is running can be watched. The first build stopped with "can't create ... .o": `.pio/build` was cleared while it ran, just after `platformio.ini` had changed. Probably the PlatformIO extension in VS Code did it (not proven). The second run passed. An open Live Watch session also locks its `firmware.elf`, and `pio run` then prints that it cannot remove the folder.
+
+**What is next:** Nothing open in this ticket.
