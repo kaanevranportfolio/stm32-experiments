@@ -41,7 +41,7 @@ The program runs: the counter that is raised at every toggle was later seen coun
 
 ## Not recorded
 
-- Whether the LED itself was seen blinking after the fix. The [devlog](../DEVLOG.md) names it as the next step.
+- A sighting of the blinking LED on that day. The [devlog](../DEVLOG.md) names it as the next step; asked in December, the author was confident that it had blinked, but from memory.
 - The first commit (`a15a04c`) is titled "status: working", but its code has no `SysTick_Handler`, and the devlog says that the first flash did not blink. The records do not explain the title.
 - The supply of the board and the marking of its crystal.
 
