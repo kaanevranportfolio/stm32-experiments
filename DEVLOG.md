@@ -127,4 +127,4 @@
 
 **Checked:** All six envs build; the binaries are identical to the ones before the move, so the sizes in the T-005 table still hold.
 
-**What is next:** Push, after the user has chosen the remote.
+**What is next:** Nothing open; pushed to origin.
