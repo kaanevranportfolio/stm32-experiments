@@ -120,3 +120,11 @@
 **What failed:** The first build stopped because the generated header did not include `<stdint.h>`. `arm_fir_q15` contains SMLALD only if `ARM_MATH_LOOPUNROLL` is defined; without it the source is a plain C loop.
 
 **What is next:** Nothing open in this ticket; the user confirmed the readings.
+
+## 2026-12-26 — T-006: repository tidied, README rewritten
+
+**What changed:** The blink source moved to `src/blink/main.c` and the Live Watch log to `docs/live-watch.md`. The README now has the table of experiments, the filter figure and the crystal finding. New drawing of the bench wiring: `docs/figures/bench-wiring.svg`.
+
+**Checked:** All six envs build; the binaries are identical to the ones before the move, so the sizes in the T-005 table still hold.
+
+**What is next:** Push, after the user has chosen the remote.
