@@ -39,7 +39,7 @@
 | `pwm_pb6` | release | 464 of 65536 bytes (0.7 %) | 32 of 20480 bytes (0.2 %) |
 | `bluepill_f103c8` (blink) | debug | 2912 of 65536 bytes (4.4 %) | 48 of 20480 bytes (0.2 %) |
 
-**Measured on PB6:** 1000.12 Hz and 50.00 % (logic analyzer, D3, 4 MS/s, 999 periods); 49.9 % duty on the multimeter. Calculated: 1000 Hz, 50.0 %. Supply state, 3V3 rail and GND-to-GND values were not reported.
+**Measured on PB6:** 1000.12 Hz and 50.00 % (logic analyzer, D3, 4 MS/s, 999 periods); 49.9 % duty on the multimeter. Calculated: 1000 Hz, 50.0 %. Supply: USB hub; GND to GND about 50 mV before connecting the analyzer (user). ST-Link state and 3V3 rail were not reported.
 
 **What failed:** The first analysis gave 1006.5 Hz. sigrok-cli `-O binary` had appended the text `FRAME-END`, `FRAME-BEGIN` (22 bytes) after the samples, and it was read as edges. Fixed by using only the first 4 000 000 bytes.
 
