@@ -45,7 +45,7 @@
 
 **What is next:** The F411 side (ADC on PA1); measure GND to GND between the boards before joining them.
 
-## 2026-12-26 — T-002: PWM sampled on PA1 of the F411, register level (built, not flashed)
+## 2026-12-26 — T-002: PWM sampled on PA1 of the F411, register level (running, readings match)
 
 **What was built:** New env `adc_pa1` (`src/adc_pa1/`) for the STM32F411CE Black Pill: TIM2 triggers ADC1 channel 1 at 100 kS/s, DMA2 stream 0 fills 1000 samples, then the CPU calculates mean, min, max, duty and frequency. CMSIS registers only, each write cited to RM0383 Rev 4. Rate and buffer size are constants in `src/adc_pa1/adc_config.h`. New debug configuration "Cortex Debug F411 adc_pa1 (Live Watch)" in `.vscode/launch.json`.
 
@@ -57,4 +57,6 @@
 
 **Documents:** RM0383, DS10314 and the errata ES0287 are in `docs/ref` (PDFs not in git, list in `docs/ref/INDEX.md`).
 
-**What is next:** The user approves the wiring figure, measures GND to GND, flashes and reads the values (tickets/T-002.md). Filter and FFT are a later ticket.
+**Read from the running F411 (ST-Link, 12 readings):** mean 2047.5 counts, min 0, max 4095, duty 50.0 %, 1000.0 Hz (steps of 1.1 Hz), no overrun or DMA error. Calculated: 2048, 0, 4095, 50.0 %, 1000 Hz. Rails and GND to GND were not reported yet.
+
+**What is next:** Close T-002 after the user confirms (tickets/T-002.md). Filter and FFT are a later ticket.
