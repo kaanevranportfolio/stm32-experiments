@@ -100,7 +100,7 @@
 
 **What is next:** Nothing open in this ticket.
 
-## 2026-12-26 — T-005: FIR low-pass on the PWM, float and q15, on the F411 (builds, not flashed yet)
+## 2026-12-26 — T-005: FIR low-pass on the PWM, float and q15, on the F411 (running, readings match)
 
 **What was built:** New env `fir_pa1` (`src/fir_pa1/`) for the STM32F411CE Black Pill: 1224 samples at 100 kS/s, one 199-tap low-pass from CMSIS-DSP run twice (`arm_fir_f32` on the FPU, `arm_fir_q15` with SMLALD), then the harmonics before and after. `scripts/fir_design.py` calculates the coefficients and writes `fir_coeffs.h`. New debug configuration "Cortex Debug F411 fir_pa1 (Live Watch)"; `firmware_id` = 411005 shows that this build is running.
 
@@ -115,6 +115,8 @@
 
 **Calculated:** gain 1 at 1 kHz, at least 62 dB from 3 to 50 kHz, delay 99 samples = 990 us. The 3rd harmonic falls from 870 to about 0.16 counts, the fundamental stays at 2607. The q15 coefficients are stored times 8 and the ADC samples are not shifted, so the output cannot saturate (3.2 dB headroom in the worst case).
 
+**Read from the running F411 (825 readings in 20 s, read only, through the open Live Watch session):** fundamental 2607.3 counts before and after the filter, 3rd harmonic 870.3 before and 0.16 after (float and q15), no saturation, no clock, ADC or DMA error. Filter time for 1224 samples: float 919 538 cycles = 9195 us, q15 892 434 cycles = 8924 us (debug build), so q15 is only 2.9 % faster. One block checked on the PC: every valid q15 output is identical to the calculation. Figure: `docs/figures/t005-fir.svg`. ST-Link attached; F103 on the USB hub, F411 from the 3.3 V of the ST-Link (as in the ticket, not checked again); 3V3 rails not measured.
+
 **What failed:** The first build stopped because the generated header did not include `<stdint.h>`. `arm_fir_q15` contains SMLALD only if `ARM_MATH_LOOPUNROLL` is defined; without it the source is a plain C loop.
 
-**What is next:** The user flashes; then the readings and the figure.
+**What is next:** The user confirms the readings; then the ticket is closed.

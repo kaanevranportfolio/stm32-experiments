@@ -3,3 +3,5 @@
 docs/ref/*.pdf
 docs/ref/text/
 docs/ref/cuts/
+# rendered from the SVG next to it (scripts/fir_figure.py)
+docs/figures/*.png
