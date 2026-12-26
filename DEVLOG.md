@@ -62,3 +62,20 @@
 **What failed:** "Failed to launch GDB" in VS Code. The F103 configuration "Cortex Debug (Live Watch)" was selected; with its settings OpenOCD does not recognise the F411. Choosing "Cortex Debug F411 adc_pa1 (Live Watch)" fixed it. An expression in the plain Watch panel shows "not available" while the program runs; it belongs in Cortex Live Watch.
 
 **What is next:** Filter and FFT are a later ticket.
+
+## 2026-12-26 — T-003: PWM measured with timer input capture on the F411, register level (measured)
+
+**What was built:** New env `pwm_in_pa1` (`src/pwm_in_pa1/`) for the STM32F411CE Black Pill: TIM5 channels 1 and 2 in PWM input mode on PA1, 100 MHz timer clock (10 ns steps), counter reset by each rising edge. It gives period, high time, frequency, duty, min and max over 100 periods, with overcapture and no-signal flags. CMSIS registers only, each write cited to RM0383 Rev 4. New debug configuration "Cortex Debug F411 pwm_in_pa1 (Live Watch)".
+
+| Env | Build type | Flash | RAM |
+|---|---|---|---|
+| `pwm_in_pa1` | debug | 3212 of 524288 bytes (0.6 %) | 104 of 131072 bytes (0.1 %) |
+| `adc_pa1` | debug | 2404 of 524288 bytes (0.5 %) | 2068 of 131072 bytes (1.6 %) |
+| `pwm_pb6` | release | 464 of 65536 bytes (0.7 %) | 32 of 20480 bytes (0.2 %) |
+| `bluepill_f103c8` (blink) | debug | 2912 of 65536 bytes (4.4 %) | 48 of 20480 bytes (0.2 %) |
+
+**Measured on PA1:** 1000.1452 Hz and 49.999 % (365 readings in 20 s; period 99 985 or 99 986 counts of 10 ns, no overcapture). The user saw the same frequency in Cortex Live Watch. The F103 runs 145 ppm fast as seen by the F411; T-001 gave 120 ppm against the logic analyzer. ST-Link attached; F103 on the USB hub, F411 from the 3.3 V of the ST-Link; 3V3 rails not reported.
+
+**What failed:** The first readings came from the old `adc_pa1` firmware: the green arrow in VS Code flashes the configuration selected in the list next to it. The reset vector read from the chip showed which build was running.
+
+**Open:** the capture offset of 1 count comes from RM0383 Figure 115 and is not verified on the chip (1 count = 10 ppm at 1 kHz).

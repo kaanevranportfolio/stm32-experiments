@@ -15,4 +15,4 @@ Links: [RM0383](https://www.st.com/resource/en/reference_manual/rm0383-stm32f411
 
 Chapter indexes (PDF outline, 5 entries spot-checked each): `docs/ref/index/`.
 The F103 code of this repository cites RM0008 Rev 21, which is not stored here.
-Used by: T-002 (`src/adc_pa1/`).
+Used by: T-002 (`src/adc_pa1/`), T-003 (`src/pwm_in_pa1/`).
