@@ -51,3 +51,9 @@ To watch variables while the chip runs, choose the configuration of the env in R
 | `tickets/` | the raw record of the December experiments: request, calculation, readings, open points |
 | [DEVLOG.md](DEVLOG.md) | what was built when, flash and RAM sizes |
 | `scripts/` | filter design, figure, FPU build flags |
+
+## Related projects
+
+- [stm32-pcd8544](https://github.com/kaanevranportfolio/stm32-pcd8544): a driver for the Nokia 5110 LCD, written from scratch with the ST HAL on a Blue Pill.
+- [ir-vibration-detector](https://github.com/kaanevranportfolio/ir-vibration-detector): measuring the frequency of a vibrating object with an IR sensor and a Blue Pill. Design notes so far, no firmware yet.
+- [electronics-lab](https://github.com/kemechial/electronics-lab): electronics experiments with a Black Pill (STM32F401) and a Blue Pill, such as an RC step response, a DHT11 sensor and a transistor as a switch.
