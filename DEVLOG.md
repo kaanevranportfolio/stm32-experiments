@@ -57,6 +57,8 @@
 
 **Documents:** RM0383, DS10314 and the errata ES0287 are in `docs/ref` (PDFs not in git, list in `docs/ref/INDEX.md`).
 
-**Read from the running F411 (ST-Link, 12 readings):** mean 2047.5 counts, min 0, max 4095, duty 50.0 %, 1000.0 Hz (steps of 1.1 Hz), no overrun or DMA error. Calculated: 2048, 0, 4095, 50.0 %, 1000 Hz. GND to GND between the boards: 6 mV (user, before flashing, same hub). Rails were not reported yet.
+**Read from the running F411 (ST-Link, 12 readings):** mean 2047.5 counts, min 0, max 4095, duty 50.0 %, 1000.0 Hz (steps of 1.1 Hz), no overrun or DMA error. Calculated: 2048, 0, 4095, 50.0 %, 1000 Hz. GND to GND between the boards: 6 mV (user, before flashing, same hub). 3V3 rails were not reported. The user watched `pwm_freq_hz` in Cortex Live Watch: 1000 Hz.
 
-**What is next:** Close T-002 after the user confirms (tickets/T-002.md). Filter and FFT are a later ticket.
+**What failed:** "Failed to launch GDB" in VS Code. The F103 configuration "Cortex Debug (Live Watch)" was selected; with its settings OpenOCD does not recognise the F411. Choosing "Cortex Debug F411 adc_pa1 (Live Watch)" fixed it. An expression in the plain Watch panel shows "not available" while the program runs; it belongs in Cortex Live Watch.
+
+**What is next:** Filter and FFT are a later ticket.
