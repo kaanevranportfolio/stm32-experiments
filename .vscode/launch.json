@@ -37,6 +37,31 @@
             }
         },
         {
+            "type": "cortex-debug",
+            "request": "launch",
+            "name": "Cortex Debug F411 adc_pa1 (Live Watch)",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/.pio/build/adc_pa1/firmware.elf",
+            "servertype": "openocd",
+            "serverpath": "${userHome}/.platformio/packages/tool-openocd/bin/openocd.exe",
+            "armToolchainPath": "${userHome}/.platformio/packages/toolchain-gccarmnoneeabi/bin",
+            "gdbPath": "${userHome}/.platformio/packages/toolchain-gccarmnoneeabi/bin/arm-none-eabi-gdb.exe",
+            "searchDir": [
+                "${userHome}/.platformio/packages/tool-openocd/openocd/scripts"
+            ],
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32f4x.cfg"
+            ],
+            "device": "STM32F411CE",
+            "svdPath": "${userHome}/.platformio/platforms/ststm32/misc/svd/STM32F411xx.svd",
+            "runToEntryPoint": "main",
+            "liveWatch": {
+                "enabled": true,
+                "samplesPerSecond": 4
+            }
+        },
+        {
             "type": "platformio-debug",
             "request": "launch",
             "name": "PIO Debug",

@@ -1,0 +1,71 @@
+{
+ "name": "t002_pwm_adc",
+ "sources": [
+  {
+   "id": "HUB-UH400",
+   "type": "usb_hub_unpowered",
+   "ground": "pc"
+  },
+  {
+   "id": "ANALIZOR",
+   "type": "instrument",
+   "ground": "pc"
+  },
+  {
+   "id": "STLINK",
+   "type": "instrument",
+   "ground": "pc"
+  }
+ ],
+ "boards": [
+  {
+   "id": "F103",
+   "part": "bluepill_f103"
+  },
+  {
+   "id": "F411",
+   "part": "weact_f411"
+  }
+ ],
+ "gnd": [
+  [
+   "HUB-UH400",
+   "F103"
+  ],
+  [
+   "HUB-UH400",
+   "F411"
+  ],
+  [
+   "ANALIZOR",
+   "F103"
+  ],
+  [
+   "STLINK",
+   "F411"
+  ],
+  [
+   "F411",
+   "F103"
+  ]
+ ],
+ "power": [
+  [
+   "HUB-UH400.5V",
+   "F103.5V"
+  ],
+  [
+   "HUB-UH400.5V",
+   "F411.5V"
+  ]
+ ],
+ "signals": [
+  {
+   "from": "F103.PB6",
+   "to": "F411.PA1",
+   "r": 1000,
+   "use": "adc",
+   "note": "PWM"
+  }
+ ]
+}
