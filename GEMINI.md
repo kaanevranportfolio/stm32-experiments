@@ -1,0 +1,12 @@
+# Ticket protocol
+- The unit of work is a ticket: tickets/T-NNN.md. Read the ticket and tickets/INDEX.md before starting. Ticket files are in English.
+- **Trigger:** when the user writes "ticket 45", "/ticket 45", "T-45", "45 numaralı bilet", a file name or only a ticket number, work the ticket at once (`ticket` skill; if it does not trigger, follow the same steps yourself). 45 = 045 = T-045 = T-045.md. The ticket is the instruction: do not ask what to do with it.
+- **Without a number:** "/go", a bare "go" or a bare "ticket" picks the next ticket by the `ticket` skill's "Without a number" flow: first a PAUSED ticket with a Decision, then the next OPEN one. Do not ask which.
+- Only the coordinator writes Request and Decision. Only the worker writes Result, If paused and the Status line. Do not edit the other's sections.
+- Starting: set Status IN_PROGRESS and update INDEX.md. If a dependency is not DONE, set BLOCKED and stop.
+- Resuming a PAUSED ticket: read Decision first; without one, do not start.
+- Before stopping or asking anything: write the ticket FIRST (Status PAUSED, Why stopped with the error text, Remaining, Decision needed), THEN at most 3 lines in chat. Never ask the user to copy an error or a status.
+- Small ambiguity: make a reasonable assumption, record it under Assumptions, continue.
+- **No bending of rules:** if the ticket conflicts with a rule in this file or the project, do not make an exception. Leave the ticket PAUSED (Why stopped: the conflict, Decision needed: the options). If the ticket looks different from what you expect (Status reverted, the promised Decision missing), do not go on by your own inference; pause.
+- **Verification** (only if `toolbox` has a `verify.py`): the gate line is the simulation result; log and result files are not opened. A ticket with `Verify:` V1 or V2 is not DONE before `verify.py pack` -> `verifier` (pack path only) -> `verify.py record` -> a `- D1:` answer to each finding -> `verify.py status` OK. No third round; the ticket stays PAUSED. The exact command forms are in the project part of this file.
+- Finishing: fill Result, set Status DONE, update INDEX.md, commit ("T-NNN: short description").

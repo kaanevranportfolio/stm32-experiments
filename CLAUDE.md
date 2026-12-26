@@ -34,3 +34,5 @@ Full debug log: [LIVE_WATCH.md](LIVE_WATCH.md). Short version:
 3. This machine has two ARM toolchains installed: `toolchain-gccarmnoneeabi@1.70201.0` (GDB 8, used for the build) and unversioned `toolchain-gccarmnoneeabi` (GDB 13). Live Watch requires GDB ≥ 9 — point the debug config's `gdbPath`/`armToolchainPath` at the unversioned one.
 4. `platformio.ini` needs `build_type = debug` or the build has no DWARF type info and GDB can't read variables properly.
 5. Watch `blink_counter` in the **Cortex Live Watch** panel (collapsed near the bottom of Run & Debug), not the plain **Watch** panel — plain Watch only evaluates while halted and always shows "not available" while the target runs freely.
+
+@GEMINI.md
