@@ -1,8 +1,30 @@
-# Live Watch (Cortex-Debug) setup — problem & solution log
+[Index](../README.md) | Previous: [A blink that would not blink](blink.md) | Next: [A 1 kHz PWM, register by register](pwm-output.md)
 
-Goal: watch `blink_counter` (a `volatile uint32_t` global in `src/blink/main.c`) update in real time while the STM32 is running, without hitting a breakpoint — equivalent to STM32CubeIDE's "Live Expressions".
+# Live Watch in VS Code
 
-This took several iterations because the failure surfaced in layers — each fix revealed the next blocker. Documented here so it isn't re-debugged from scratch next time.
+2026-09-11 | STM32F103C8 Blue Pill | env `bluepill_f103c8` | code: [src/blink/main.c](../src/blink/main.c), [.vscode/launch.json](../.vscode/launch.json)
+
+**Goal.** Watch `blink_counter`, a global variable of the [blink program](blink.md), change while the chip runs, without a breakpoint. STM32CubeIDE calls this "Live Expressions".
+
+**Hardware.** The Blue Pill clone and an ST-Link.
+
+**Result.** It works: the value updates about 4 times a second while the CPU runs. The F411 experiments of December were read out the same way.
+
+## How it works
+
+The ST-Link can read the chip's memory while the CPU keeps running. OpenOCD drives the ST-Link, GDB knows from the ELF file where a variable lives and what type it has, and the Cortex-Debug extension asks for it several times a second. The variable is global, so its address is fixed, and `volatile`, so the compiler really writes it to memory.
+
+If one link of this chain is missing, nothing is shown. Five things were in the way, and each fix showed the next problem:
+
+| | Problem | Fix |
+|---|---|---|
+| 1 | The `liveWatch` setting kept disappearing | A configuration of type `cortex-debug`, which PlatformIO does not rewrite |
+| 2 | The debug session ended without any message | Reload the VS Code window after installing the extension |
+| 3 | "GDB could not start" | Use the newer GDB 13; Live Watch needs 9 or later |
+| 4 | "Unknown type" | `build_type = debug`, so that the ELF file holds the type information |
+| 5 | "Not available" | Use the **Cortex Live Watch** panel, not the Watch panel |
+
+The sections from Problem 1 to the final configuration are the original log.
 
 ## Problem 1 — `liveWatch` key in `launch.json` kept disappearing
 
@@ -63,3 +85,18 @@ This took several iterations because the failure surfaced in layers — each fix
 `platformio.ini` — added `build_type = debug` so builds retain full DWARF debug info.
 
 `src/blink/main.c` — `volatile uint32_t blink_counter;` global, incremented once per LED toggle.
+
+## Met again later
+
+Two more traps turned up in the December experiments:
+
+- The green arrow flashes the configuration that is selected next to it. With the old selection the old firmware goes onto the chip, and its readings can look plausible. Since the [FFT experiment](fft-spectrum.md) a variable `firmware_id` shows which build is running.
+- Only variables of the running build can be watched. The name of an env, such as `fft_pa1`, is not a variable.
+
+## Not recorded
+
+There is no screenshot and no list of values from September, only the note "Confirmed working".
+
+---
+
+[Index](../README.md) | Previous: [A blink that would not blink](blink.md) | Next: [A 1 kHz PWM, register by register](pwm-output.md)
