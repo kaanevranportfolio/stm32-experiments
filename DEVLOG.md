@@ -57,6 +57,6 @@
 
 **Documents:** RM0383, DS10314 and the errata ES0287 are in `docs/ref` (PDFs not in git, list in `docs/ref/INDEX.md`).
 
-**Read from the running F411 (ST-Link, 12 readings):** mean 2047.5 counts, min 0, max 4095, duty 50.0 %, 1000.0 Hz (steps of 1.1 Hz), no overrun or DMA error. Calculated: 2048, 0, 4095, 50.0 %, 1000 Hz. Rails and GND to GND were not reported yet.
+**Read from the running F411 (ST-Link, 12 readings):** mean 2047.5 counts, min 0, max 4095, duty 50.0 %, 1000.0 Hz (steps of 1.1 Hz), no overrun or DMA error. Calculated: 2048, 0, 4095, 50.0 %, 1000 Hz. GND to GND between the boards: 6 mV (user, before flashing, same hub). Rails were not reported yet.
 
 **What is next:** Close T-002 after the user confirms (tickets/T-002.md). Filter and FFT are a later ticket.
