@@ -29,3 +29,18 @@
 - Full step-by-step writeup: [LIVE_WATCH.md](LIVE_WATCH.md).
 
 **What is next:** Add more live-watched variables as needed for future experiments (e.g. timer/ADC values); consider whether `build_type = debug` should be swapped back for release-size measurements before any final flash.
+
+## 2026-12-26 — T-001: 1 kHz PWM on PB6, register level (measured)
+
+**What was built:** New env `pwm_pb6` (`src/pwm_pb6/`): TIM4_CH1 on PB6, 1 kHz, 50 %, CMSIS registers only, each write cited to RM0008 Rev 21. Frequency and duty are constants in `src/pwm_pb6/pwm_config.h`. `default_envs` keeps a plain `pio run` on the blink env; the PWM env needs `-e pwm_pb6`.
+
+| Env | Build type | Flash | RAM |
+|---|---|---|---|
+| `pwm_pb6` | release | 464 of 65536 bytes (0.7 %) | 32 of 20480 bytes (0.2 %) |
+| `bluepill_f103c8` (blink) | debug | 2912 of 65536 bytes (4.4 %) | 48 of 20480 bytes (0.2 %) |
+
+**Measured on PB6:** 1000.12 Hz and 50.00 % (logic analyzer, D3, 4 MS/s, 999 periods); 49.9 % duty on the multimeter. Calculated: 1000 Hz, 50.0 %. Supply state, 3V3 rail and GND-to-GND values were not reported.
+
+**What failed:** The first analysis gave 1006.5 Hz. sigrok-cli `-O binary` had appended the text `FRAME-END`, `FRAME-BEGIN` (22 bytes) after the samples, and it was read as edges. Fixed by using only the first 4 000 000 bytes.
+
+**What is next:** The F411 side (ADC on PA1); measure GND to GND between the boards before joining them.
