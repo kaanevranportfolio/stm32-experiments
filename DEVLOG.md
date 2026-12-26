@@ -119,4 +119,4 @@
 
 **What failed:** The first build stopped because the generated header did not include `<stdint.h>`. `arm_fir_q15` contains SMLALD only if `ARM_MATH_LOOPUNROLL` is defined; without it the source is a plain C loop.
 
-**What is next:** The user confirms the readings; then the ticket is closed.
+**What is next:** Nothing open in this ticket; the user confirmed the readings.
